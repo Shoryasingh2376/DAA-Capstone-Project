@@ -1,0 +1,9 @@
+PHASE 4 | Performance testing (median of 3 runs, ms)
+Parcels Nodes Capacity     Sort       DP  Dijkstra      TSP  Check
+     10     5       20   0.0134   0.0271    0.0177   0.0035  PASS
+     40     8       80   0.0581   0.3715    0.0529   0.0060  PASS
+     80    16      160   0.1322   1.5645    0.2352   0.0161  PASS
+    160    32      320   0.3060   7.0675    1.0828   0.0719  PASS
+    320    64      640   0.6886  31.8077    4.7706   0.2271  PASS
+Runtime chart saved: runtime_comparison.png
+All correctness checks passed.

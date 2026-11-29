@@ -1,0 +1,54 @@
+PHASE 1 | Original parcels
+ID      Weight  Priority  Deadline   Destination
+Q1           3         9         2             A
+Q2           5        11         1             B
+Q3           4         8         3             C
+Q4           2         6         1             D
+Q5           7        13         4             E
+Q6           2         7         2             F
+Q7           1         4         1             C
+
+PHASE 2 | Sorted parcels
+ID      Weight  Priority  Deadline   Destination
+Q2           5        11         1             B
+Q4           2         6         1             D
+Q7           1         4         1             C
+Q1           3         9         2             A
+Q6           2         7         2             F
+Q3           4         8         3             C
+Q5           7        13         4             E
+
+DP table (columns = capacity 0 through 12)
+Item   0   1   2   3   4   5   6   7   8   9  10  11  12
+-      0   0   0   0   0   0   0   0   0   0   0   0   0
+Q2     0   0   0   0   0  11  11  11  11  11  11  11  11
+Q4     0   0   6   6   6  11  11  17  17  17  17  17  17
+Q7     0   4   6  10  10  11  15  17  21  21  21  21  21
+Q1     0   4   6  10  13  15  19  19  21  24  26  30  30
+Q6     0   4   7  11  13  17  20  22  26  26  28  31  33
+Q3     0   4   7  11  13  17  20  22  26  26  28  31  34
+Q5     0   4   7  11  13  17  20  22  26  26  28  31  34
+
+Selected parcels:
+ID      Weight  Priority  Deadline   Destination
+Q4           2         6         1             D
+Q7           1         4         1             C
+Q1           3         9         2             A
+Q6           2         7         2             F
+Q3           4         8         3             C
+Vehicle capacity: 12 kg
+Total weight: 12 kg
+Maximum priority: 34
+
+PHASE 3 | Dijkstra shortest distances from Hub
+Hub: 0 km
+A: 3 km
+B: 6 km
+C: 9 km
+D: 11 km
+E: 13 km
+F: 15 km
+Delivery stops: Hub -> A -> C -> D -> F -> Hub
+Actual road walk: Hub -> A -> C -> D -> F -> E -> C -> A -> Hub
+Total route distance: 30 km
+Sample correctness checks: PASS
